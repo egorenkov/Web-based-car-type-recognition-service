@@ -1,0 +1,62 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Classifier - DenseNet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Car Classifier</h1>
+            <p>Upload an image of a car and our AI will classify it</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="upload-icon">📁</i>
+                    <h3>Drag & Drop your image here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                        Browse Files
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>Prediction Result</h2>
+            <div class="result-content">
+                <div class="image-preview">
+                    <img id="previewImage" src="" alt="Uploaded car">
+                </div>
+                <div class="prediction-info">
+                    <div class="prediction-card">
+                        <h3 id="predictedClass">-</h3>
+                        <div class="confidence">
+                            <span>Confidence:</span>
+                            <span id="confidenceValue">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetApp()">Classify Another Car</button>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing image...</p>
+        </div>
+
+        <footer>
+            <p>Powered by DenseNet & PyTorch</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
